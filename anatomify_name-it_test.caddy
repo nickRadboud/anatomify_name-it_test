@@ -1,0 +1,24 @@
+# Anatomify name-it test - BrainClay configuratie
+
+# Compressie
+encode zstd gzip
+
+# MIME-types
+@colorless_wasm path /anatomify_name-it_test/*.wasm
+header @colorless_wasm Content-Type "application/wasm"
+
+@colorless_pck path /anatomify_name-it_test/*.pck
+header @colorless_pck Content-Type "application/octet-stream"
+
+# Browsercaching
+@colorless_cache path /anatomify_name-it_test/*.wasm /anatomify_name-it_test/*.pck /anatomify_name-it_test/*.js
+header @colorless_cache Cache-Control "private, max-age=31536000"
+
+# Anatomify Colorless website
+handle /anatomify_name-it_test/* {
+
+    file_server {
+        index index.html
+        hide .htaccess .git .env *.caddy
+    }
+}
